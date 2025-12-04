@@ -9,6 +9,15 @@ if not vim.uv.fs_stat(lazypath) then
   vim.fn.system { "git", "clone", "--filter=blob:none", repo, "--branch=stable", lazypath }
 end
 
+vim.opt.clipboard = "unnamedplus"
+
+if vim.fn.has("unnamedplus") then
+  vim.opt.clipboard = "unnamedplus"
+else
+  vim.opt.clipboard = "unnamed"
+end
+
+
 vim.opt.rtp:prepend(lazypath)
 
 local lazy_config = require "configs.lazy"
